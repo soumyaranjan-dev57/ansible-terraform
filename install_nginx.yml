@@ -1,0 +1,22 @@
+-
+  name: install nginx
+  hosts: srb_ansible_servers
+  become: yes
+
+  tasks:
+    - name: install nginx
+      package:
+        name: nginx
+        state: latest
+     
+    - name: start nginx
+      systemd_service:
+        name: nginx
+        state: started
+
+    - name: enable nginx
+      systemd_service:
+        name: nginx
+        enabled: true
+
+
